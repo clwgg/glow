@@ -636,6 +636,15 @@ func TestViewsFillScreen(t *testing.T) {
 	check("empty pager", pager.View())
 	pager.setContent("hello\nworld")
 	check("pager", pager.View())
+
+	// With help shown, the help must fit in the screen too, below the status
+	// bar, not be padded off its bottom.
+	pager.toggleHelp()
+	view := pager.View()
+	check("pager with help", view)
+	if !strings.Contains(view, "go to top") {
+		t.Error("expected the pager with help to show the help")
+	}
 }
 
 // TestPagerRemoteImagesLoadError checks that a failed loading pass clears the

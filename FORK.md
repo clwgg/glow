@@ -1,13 +1,14 @@
 # This fork
 
 Branch `fixes`: glow v3.1.0 with three changes that are open upstream, for wrapped Markdown that reads as written
-and for search in the TUI. `main` is upstream's, unchanged.
+and for search in the TUI, and a fix of ours for help in the TUI. `main` is upstream's, unchanged.
 
 | Change | Upstream | Here |
 |---|---|---|
 | Newlines preserved only with `-n` (the CLI renderer always preserved them) | [glow #985](https://github.com/charmbracelet/glow/pull/985) | merged, conflict with v3.1.0 resolved |
 | Soft line breaks in list items collapsed unless preserving newlines | [glamour #580](https://github.com/charmbracelet/glamour/pull/580) | `third_party/glamour`, used through `go.mod`'s `replace`: one commit adds glamour as upstream (the commit v3.1.0 requires), the next applies the PR |
 | Less/vim-style search in the TUI pager: `/`, `n`, `N`, Esc | [glow #1042](https://github.com/charmbracelet/glow/pull/1042) | merged, conflicts resolved, its tests updated to v3.1.0's API |
+| Help (`?`) in the TUI pager shown on screen: v3.1.0 pads the document to the full screen, pushing the help off its bottom | ours, not upstream | its own commit, with a test |
 
 Each merge's commit message says how its conflicts were resolved. All dependencies are vendored (`vendor/`).
 

@@ -688,8 +688,13 @@ func (m pagerModel) View() string {
 	// size message. The status bar would then end up at the top of the screen,
 	// and the lines it doesn't cover would keep the previous frame on screen.
 	// Fill the gap so the bar always stays at the bottom.
+	// With help shown, the help takes its lines from the gap, below the bar.
 	content := m.viewport.View()
-	if missing := m.common.height - statusBarHeight - (strings.Count(content, "\n") + 1); m.common.height > 0 && missing > 0 {
+	height := m.common.height - statusBarHeight
+	if m.showHelp {
+		height -= strings.Count(m.helpView(), "\n") + 1
+	}
+	if missing := height - (strings.Count(content, "\n") + 1); m.common.height > 0 && missing > 0 {
 		content += strings.Repeat("\n", missing)
 	}
 	fmt.Fprint(&b, content+"\n")
