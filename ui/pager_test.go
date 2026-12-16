@@ -239,7 +239,7 @@ func TestContentRenderedMsgReappliesActiveSearchAfterReload(t *testing.T) {
 	m.searchInput.SetValue("hello")
 	m.confirmSearch()
 
-	updated, _ := m.update(contentRenderedMsg("hello again\nhello once more\n"))
+	updated, _ := m.update(contentRenderedMsg{content: "hello again\nhello once more\n", width: m.viewport.Width()})
 
 	if !updated.searching {
 		t.Fatal("expected the search to remain active after the reload re-renders")
@@ -370,7 +370,7 @@ func TestSearchHighlightsAreVisibleInRealGlamourRenderedContent(t *testing.T) {
 	md := "Some padding text so the target word is not at the very start of the document.\n\n" +
 		"Here is the special target word we will search for.\n"
 
-	rendered, err := glamourRender(m, md)
+	rendered, _, err := glamourRender(m, md, false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
@@ -445,7 +445,7 @@ func TestSearchFindsAndHighlightsTextSizedHeading(t *testing.T) {
 	m.setSize(80, 24)
 	m.currentDocument = markdown{Note: "test.md"}
 
-	rendered, err := glamourRender(m, "## Installation\n\nSome body text.\n")
+	rendered, _, err := glamourRender(m, "## Installation\n\nSome body text.\n", false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
@@ -500,7 +500,7 @@ func TestHeadingStylePreservedAfterHighlightedMatch(t *testing.T) {
 	m.setSize(80, 24)
 	m.currentDocument = markdown{Note: "test.md"}
 
-	rendered, err := glamourRender(m, "## Hello world heading\n")
+	rendered, _, err := glamourRender(m, "## Hello world heading\n", false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
@@ -544,7 +544,7 @@ func TestSearchIgnoresLineNumberGutterDigits(t *testing.T) {
 		md += fmt.Sprintf("line number %d here\n", i)
 	}
 
-	rendered, err := glamourRender(m, md)
+	rendered, _, err := glamourRender(m, md, false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
@@ -584,7 +584,7 @@ func TestSearchIgnoresGutterDigitsAfterStyleChanges(t *testing.T) {
 	for i := 1; i <= 20; i++ {
 		md += fmt.Sprintf("line number %d here\n", i)
 	}
-	rendered, err := glamourRender(m, md)
+	rendered, _, err := glamourRender(m, md, false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
@@ -621,7 +621,7 @@ func TestSearchFindsGutterLikeDigitsInPlainMarkdown(t *testing.T) {
 	m.setSize(80, 24)
 	m.currentDocument = markdown{Note: "test.md"} // markdown, no gutter
 
-	rendered, err := glamourRender(m, "See line 12 for details.\n")
+	rendered, _, err := glamourRender(m, "See line 12 for details.\n", false)
 	if err != nil {
 		t.Fatalf("glamourRender: %v", err)
 	}
