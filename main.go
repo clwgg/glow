@@ -321,7 +321,9 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 		utils.GlamourStyle(style, isCode),
 		glamour.WithWordWrap(int(width)), //nolint:gosec
 		glamour.WithBaseURL(baseURL),
-		glamour.WithPreservedNewLines(),
+	}
+	if preserveNewLines {
+		options = append(options, glamour.WithPreservedNewLines())
 	}
 	if utils.SupportsHyperlinks(os.Environ()) {
 		options = append(options, glamour.WithHyperlinkMode(ansi.HyperlinkModeInline))
